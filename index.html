@@ -29,8 +29,8 @@ body{font:400 var(--tx)/1.65 Heebo,system-ui,sans-serif;color:var(--ink);backgro
 .u{white-space:nowrap;background:var(--u) no-repeat 0 100%/100% .22em;padding-bottom:.06em}
 
 /* ---------- פתיחה: סרטון מקצה לקצה, הכול במרכז ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--s6) var(--s3) 160px;overflow:hidden;isolation:isolate}
-.hero .media{position:absolute;inset:0;z-index:-2}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--s6) var(--s3) 160px;isolation:isolate}
+.hero .media{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .hero .media img,.hero .media video{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(1.15) contrast(1.05)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;
   background:radial-gradient(90% 55% at 50% 48%,rgba(8,8,10,.62),rgba(8,8,10,.15) 75%),linear-gradient(180deg,rgba(8,8,10,.5) 0,rgba(8,8,10,0) 22%,rgba(8,8,10,0) 70%,rgba(8,8,10,.85) 100%)}
@@ -44,7 +44,7 @@ h1 small{display:block;font-size:.5em;line-height:1.15;color:var(--mute);margin-
 .btn:active{transform:translateY(1px)}
 
 /* ---------- הפס בתחתית (כמו בדוגמה) ---------- */
-.bar{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);width:min(1040px,calc(100% - 32px));
+.bar{position:absolute;z-index:3;left:50%;bottom:0;transform:translate(-50%,50%);width:min(1040px,calc(100% - 32px));
   display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s2) var(--s3);
   background:rgba(14,14,16,.92);border:1px solid rgba(255,255,255,.12);border-radius:16px;backdrop-filter:blur(10px)}
 .facts{display:flex;gap:var(--s3);list-style:none;padding:0;font-size:15px;color:var(--mute)}
@@ -53,7 +53,23 @@ h1 small{display:block;font-size:.5em;line-height:1.15;color:var(--mute);margin-
 .quote span{display:block;font-size:12px;color:var(--mute)}
 @media (max-width:760px){.facts{display:none}.bar{justify-content:center;transform:translateX(-50%);bottom:var(--s3)}.quote{text-align:center}}
 
-@media (min-width:761px){body{padding-bottom:var(--s6)}}
+
+/* ---------- ביקורות ---------- */
+.rev{background:#f4f2ee;color:#121212;padding:calc(var(--s6) + 40px) var(--s3) var(--s6)}
+.rev .in{max-width:1120px;margin:0 auto}
+.rev h2{font:400 clamp(30px,8vw,52px)/1.06 "Secular One";letter-spacing:-.01em;text-align:center}
+.rev h2 .u{background:var(--u) no-repeat 0 100%/100% .22em}
+.rv{margin:var(--s6) auto 0;max-width:560px}
+.rv blockquote{font:400 clamp(24px,6.6vw,34px)/1.15 "Secular One";letter-spacing:-.01em}
+.rv figcaption{margin-top:var(--s1);font-size:15px;color:#6b6760}
+.rv img{margin-top:var(--s3);width:100%;height:auto;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.14)}
+.end{margin-top:var(--s6);text-align:center}
+.end p{font:400 clamp(24px,6.6vw,34px)/1.15 "Secular One"}
+.end .btn{margin-top:var(--s3)}
+@media (min-width:761px){
+  .rv{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:center}
+  .rv:nth-of-type(even) .t{order:2}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -66,9 +82,18 @@ h1 small{display:block;font-size:.5em;line-height:1.15;color:var(--mute);margin-
   <a class="btn" href="https://wa.me/972586996467?text=%D7%94%D7%99%D7%99%20%D7%99%D7%94%D7%95%D7%A0%D7%AA%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%A8%D7%A6%D7%99%D7%AA%D7%99%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%AA%D7%90%D7%A8%D7%99%D7%9A%20%D7%A4%D7%A0%D7%95%D7%99%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2">לבדוק תאריך פנוי</a>
   <div class="bar">
     <ul class="facts"><li>מיינסטרים והאוס</li><li>מועדונים, מסיבות ואירועים פרטיים</li><li>10 הופעות בדצמבר</li></ul>
-    <p class="quote">״אם אני מרים עוד מסיבה, אתה בחיוג מהיר״<span>מתוך הביקורות שיהונתן קיבל</span></p>
+    <p class="quote" data-quote="אם אני מרים עוד מסיבה אתה בחיוג מהיר אחי">״אם אני מרים עוד מסיבה אתה בחיוג מהיר״<span>הודעה בוואטסאפ</span></p>
   </div>
 </header>
+
+<section class="rev"><div class="in">
+  <h2>מה <span class="u">כתבו לי</span></h2>
+  <figure class="rv" data-quote="שמע אני חייב להגיד לך עזוב די-ג'יי השירות שלך הכי טוב שחוויתי בפער ענק אחי נהניתי מאוד לעבוד איתך ואתה בחור גברי במקסימום"><div class="t"><blockquote>״השירות שלך הכי טוב שחוויתי בפער ענק״</blockquote><figcaption>הודעה בוואטסאפ</figcaption></div><img src="media/proof-r1.jpg" alt="צילום ההודעה: שמע אני חייב להגיד לך עזוב די-ג'יי השירות שלך הכי טוב שחוויתי בפער ענק אחי נהניתי מאוד לעבוד איתך ואתה בחור גברי במקסימום" loading="lazy" width="720"></figure>
+  <figure class="rv" data-quote="כן היה ממש מטורף, היית מעולה מלא אנשים באמת באו וכתבו לנו שהיה מסיבה ממש כיפית והדיגי היה מטורף"><div class="t"><blockquote>״מלא אנשים באמת באו וכתבו לנו שהיה מסיבה ממש כיפית״</blockquote><figcaption>הודעה בוואטסאפ</figcaption></div><img src="media/proof-r8.jpg" alt="צילום ההודעה: כן היה ממש מטורף, היית מעולה מלא אנשים באמת באו וכתבו לנו שהיה מסיבה ממש כיפית והדיגי היה מטורף" loading="lazy" width="720"></figure>
+  <figure class="rv" data-quote="ובאמת שאתה אחד מהדי גיי הכי טובים שראיתי בארץ"><div class="t"><blockquote>״אחד מהדי גיי הכי טובים שראיתי בארץ״</blockquote><figcaption>הודעה בוואטסאפ</figcaption></div><img src="media/proof-r2.jpg" alt="צילום ההודעה: ובאמת שאתה אחד מהדי גיי הכי טובים שראיתי בארץ" loading="lazy" width="720"></figure>
+  <figure class="rv" data-quote="גם כולם עפו עלייך אמרו הצלת את המסיבה"><div class="t"><blockquote>״אמרו הצלת את המסיבה״</blockquote><figcaption>הודעה בוואטסאפ</figcaption></div><img src="media/proof-r6.jpg" alt="צילום ההודעה: גם כולם עפו עלייך אמרו הצלת את המסיבה" loading="lazy" width="720"></figure>
+  <div class="end"><p>יש לכם אירוע?</p><a class="btn" href="https://wa.me/972586996467?text=%D7%94%D7%99%D7%99%20%D7%99%D7%94%D7%95%D7%A0%D7%AA%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%A8%D7%A6%D7%99%D7%AA%D7%99%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%AA%D7%90%D7%A8%D7%99%D7%9A%20%D7%A4%D7%A0%D7%95%D7%99%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2">לבדוק תאריך פנוי</a></div>
+</div></section>
 <script>
 (function(){var v=document.getElementById('bg');if(!v)return;var d=matchMedia('(min-width:761px)').matches;
 v.poster=d?v.dataset.dposter:v.dataset.pposter;
